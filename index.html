@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FootballPulse — worldwide football news, fixtures, stats, quizzes and tactical analysis.">
+<meta name="theme-color" content="#071b16">
+<title>FootballPulse — Your Football World</title>
+<style>
+:root{--bg:#071b16;--panel:#102820;--panel2:#15352b;--line:#24463a;--text:#f4f7f4;--muted:#a9bdb2;--green:#a7f36b;--gold:#f5c96a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:#071b16;color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{max-width:1160px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:10;background:rgba(7,27,22,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px;font-size:20px}.ball{width:34px;height:34px;border-radius:11px;background:var(--green);color:#10251c;display:grid;place-items:center;font-size:19px}
+nav{display:flex;gap:5px;overflow:auto;scrollbar-width:none}nav button{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:9px;cursor:pointer;font-weight:650}nav button.active,nav button:hover{background:var(--panel2);color:var(--green)}
+.hero{padding:40px 0 26px;display:grid;grid-template-columns:1.35fr .8fr;gap:20px}.hero-main{min-height:280px;border-radius:20px;padding:30px;background:linear-gradient(115deg,rgba(4,20,15,.97),rgba(4,20,15,.45)),radial-gradient(circle at 80% 30%,#427e4b,#102820 65%);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:end}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:12px 0}.hero p{color:#d0ded5;max-width:570px;margin:0 0 18px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:var(--green);color:#12251b;font-weight:850;padding:11px 16px;cursor:pointer}.hero-side{display:grid;gap:12px}.mini{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.mini strong{display:block;font-size:18px;margin:5px 0}.mini small{color:var(--muted)}
+.notice{margin:0 0 22px;border:1px solid #69552c;background:#2b2516;color:#f4d99b;border-radius:11px;padding:11px 14px;font-size:13px}
+.section{padding:10px 0 30px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:14px}.section h2{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.card h3{margin:7px 0 8px;font-size:17px}.card p{color:var(--muted);margin:0;font-size:14px}.tag{display:inline-block;color:var(--green);font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.8px}
+.match{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.match:last-child{border:0}.team{font-weight:750;flex:1}.score{font-weight:900;font-size:18px;color:var(--green);min-width:60px;text-align:center}.match small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.league-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.league-tabs button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:9px;cursor:pointer}.league-tabs button.active{color:var(--green);border-color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:700}td:last-child,th:last-child{text-align:right}
+.quiz-q{font-size:19px;font-weight:800;margin:8px 0 14px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answers button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;text-align:left;cursor:pointer}.answers button:hover{border-color:var(--green)}.feedback{min-height:25px;color:var(--green);font-weight:750;margin-top:12px}
+.page{display:none}.page.active{display:block}.search{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);width:min(100%,280px)}
+footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);font-size:13px;margin-top:20px}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.top{height:auto;min-height:64px;align-items:flex-start;flex-direction:column;padding-top:12px;padding-bottom:8px}.top nav{width:100%}.hero{grid-template-columns:1fr;padding-top:22px}.hero-main{min-height:260px;padding:23px}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.search{width:100%}.answers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#" aria-label="FootballPulse home"><span class="ball">⚽</span> FOOTBALL<span style="color:var(--green)">PULSE</span></a>
+<nav aria-label="Main navigation">
+<button class="active" data-page="home">Home</button><button data-page="matches">Matches</button><button data-page="leagues">Leagues</button><button data-page="stats">Stats</button><button data-page="quiz">Quiz</button><button data-page="analysis">Analysis</button>
+</nav></div></header>
+<main class="wrap">
+<section id="home" class="page active">
+<div class="hero">
+<div class="hero-main"><span class="eyebrow">The global game, in one place</span><h1>Your football world.<br><span style="color:var(--green)">One destination.</span></h1><p>Follow the matches, explore the numbers, test your football knowledge and understand the game beyond the score.</p><button class="btn" onclick="showPage('matches')">Explore match centre →</button></div>
+<div class="hero-side"><div class="mini"><span class="eyebrow">Built for fans</span><strong>News · Matches · Stats</strong><small>One growing home for worldwide football.</small></div><div class="mini"><span class="eyebrow">Play and learn</span><strong>Football quiz</strong><small>Challenge yourself with our quick trivia.</small><button class="btn" style="margin-top:12px" onclick="showPage('quiz')">Play quiz</button></div></div>
+</div>
+<div class="notice">⚠ Starter version: match scores and table entries below are sample demonstration content, not live results. Live data will be connected in a later step.</div>
+<div class="section"><div class="section-head"><div><h2>Featured stories</h2><div class="sub">Original starter articles and football explainers</div></div></div>
+<div class="grid">
+<article class="card"><span class="tag">Tactics</span><h3>What makes a modern pressing team?</h3><p>Learn how coordinated pressure can force mistakes, win the ball high and create quick chances.</p></article>
+<article class="card"><span class="tag">Analysis</span><h3>Why midfield control matters</h3><p>Possession is not everything. Spacing, passing angles and decisions between the lines can shape a match.</p></article>
+<article class="card"><span class="tag">Fan guide</span><h3>How to read a league table</h3><p>Understand points, goal difference, goals scored and why every result can change the picture.</p></article>
+</div></div>
+<div class="section"><div class="section-head"><div><h2>Match centre preview</h2><div class="sub">Sample fixtures for the website layout</div></div><button class="btn" onclick="showPage('matches')">All matches</button></div><div class="card" id="homeMatches"></div></div>
+</section>
+<section id="matches" class="page">
+<div class="section" style="padding-top:28px"><div class="section-head"><div><span class="eyebrow">Match centre</span><h2>Fixtures & results</h2><div class="sub">Demonstration fixtures — replace with verified live data before publishing as current.</div></div></div><div class="league-tabs"><button class="active" data-filter="All">All</button><button data-filter="Premier League">Premier League</button><button data-filter="La Liga">La Liga</button><button data-filter="Champions League">Champions League</button></div><div class="card" id="matchList"></div></div>
+</section>
+<section id="leagues" class="page">
+<div class="section" style="padding-top:28px"><span class="eyebrow">Competitions</span><h2>League tables</h2><p class="sub">Illustrative sample table only — not an official current standings table.</p><div class="league-tabs"><button class="active" data-table="Premier League">Premier League</button><button data-table="La Liga">La Liga</button><button data-table="Champions League">Champions League</button></div><div class="card" style="overflow:auto"><div id="tableArea"></div></div></div>
+</section>
+<section id="stats" class="page">
+<div class="section" style="padding-top:28px"><span class="eyebrow">Numbers behind the game</span><h2>Football stats</h2><p class="sub">A simple interactive calculator and sample player profiles.</p>
+<div class="grid"><div class="card"><h3>Goal contribution calculator</h3><p>Goals + assists = direct goal contributions.</p><label for="goals">Goals</label><input class="search" id="goals" type="number" min="0" value="12"><br><br><label for="assists">Assists</label><input class="search" id="assists" type="number" min="0" value="7"><p class="feedback" id="contribution">19 goal contributions</p></div><div class="card"><span class="tag">Sample profile</span><h3>Creative midfielder</h3><p>Profile example: chance creation, progressive passing, ball retention and defensive work.</p></div><div class="card"><span class="tag">Learn</span><h3>What is xG?</h3><p>Expected goals estimates how likely a shot is to become a goal based on factors such as shot location and situation.</p></div></div></div>
+</section>
+<section id="quiz" class="page">
+<div class="section" style="padding-top:28px"><span class="eyebrow">Test your knowledge</span><h2>Football quiz</h2><p class="sub">A short football trivia challenge.</p><div class="card" style="max-width:650px"><div class="tag" id="quizCount">Question 1 of 5</div><div class="quiz-q" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="btn" id="nextQuestion" style="margin-top:12px;display:none">Next question →</button><p class="sub" id="quizScore"></p></div></div>
+</section>
+<section id="analysis" class="page">
+<div class="section" style="padding-top:28px"><span class="eyebrow">Understand the game</span><h2>Analysis & learning</h2><div class="grid" style="margin-top:16px">
+<article class="card"><span class="tag">Tactics 101</span><h3>What is a 4-3-3 formation?</h3><p>Four defenders, three midfielders and three forwards. The shape can offer width, pressing options and midfield balance.</p></article>
+<article class="card"><span class="tag">Tactics 101</span><h3>What is a low block?</h3><p>A defensive approach where a team protects space near its own goal and tries to limit dangerous central attacks.</p></article>
+<article class="card"><span class="tag">Player analysis</span><h3>How to evaluate a striker</h3><p>Look beyond goals: movement, shot quality, link-up play, pressing and consistency all matter.</p></article>
+</div></div>
+</section>
+</main>
+<footer><div class="wrap footer-row"><div><strong style="color:var(--text)">FOOTBALL<span style="color:var(--green)">PULSE</span></strong><br>Your football world, one destination.</div><div>Independent fan project · Not affiliated with FIFA, UEFA or any club.<br>All sample scores and tables are illustrative.</div><div>Contact: add-your-email@example.com<br>© <span id="year"></span> FootballPulse</div></div></footer>
+<script>
+const sampleMatches=[
+{league:"Premier League",home:"Manchester City",away:"Chelsea",score:"— : —",date:"Sample fixture"},
+{league:"Premier League",home:"Arsenal",away:"Bournemouth",score:"— : —",date:"Sample fixture"},
+{league:"La Liga",home:"Barcelona",away:"Real Madrid",score:"— : —",date:"Sample fixture"},
+{league:"La Liga",home:"Atlético Madrid",away:"Valencia",score:"— : —",date:"Sample fixture"},
+{league:"Champions League",home:"Liverpool",away:"Inter",score:"— : —",date:"Sample fixture"},
+{league:"Champions League",home:"Arsenal",away:"Real Madrid",score:"— : —",date:"Sample fixture"}
+];
+const tables={
+"Premier League":[["1","Manchester City","0","0"],["2","Arsenal","0","0"],["3","Liverpool","0","0"],["4","Chelsea","0","0"],["5","Manchester United","0","0"]],
+"La Liga":[["1","Real Madrid","0","0"],["2","Barcelona","0","0"],["3","Atlético Madrid","0","0"],["4","Athletic Club","0","0"],["5","Real Sociedad","0","0"]],
+"Champions League":[["1","Sample team A","0","0"],["2","Sample team B","0","0"],["3","Sample team C","0","0"],["4","Sample team D","0","0"],["5","Sample team E","0","0"]]
+};
+function matchHTML(m){return `<div class="match"><div class="team">${m.home}<small>${m.league} · ${m.date}</small></div><div class="score">${m.score}</div><div class="team" style="text-align:right">${m.away}</div></div>`}
+function renderMatches(filter="All"){const list=filter==="All"?sampleMatches:sampleMatches.filter(m=>m.league===filter);document.getElementById("matchList").innerHTML=list.map(matchHTML).join("")}
+function renderTable(league){const rows=tables[league];document.getElementById("tableArea").innerHTML=`<h3>${league}</h3><table><thead><tr><th>#</th><th>Club</th><th>MP</th><th>Pts</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><p class="sub">Sample layout data. No official standings are represented.</p>`}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderMatches(b.dataset.filter)}));
+document.querySelectorAll("[data-table]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-table]").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderTable(b.dataset.table)}));
+document.getElementById("homeMatches").innerHTML=sampleMatches.slice(0,3).map(matchHTML).join("");
+renderMatches();renderTable("Premier League");
+function updateContribution(){let g=Math.max(0,Number(document.getElementById("goals").value)||0),a=Math.max(0,Number(document.getElementById("assists").value)||0);document.getElementById("contribution").textContent=(g+a)+" goal contributions"}
+document.getElementById("goals").addEventListener("input",updateContribution);document.getElementById("assists").addEventListener("input",updateContribution);
+const questions=[
+{q:"How many players does one team normally have on the pitch at kick-off?",a:["9","10","11","12"],correct:2,why:"A standard team starts with 11 players, including the goalkeeper."},
+{q:"What does a hat-trick mean?",a:["Three goals by one player","Three yellow cards","Three corners","Three substitutions"],correct:0,why:"A hat-trick is when one player scores three goals in a match."},
+{q:"Which position is usually the last line of defence?",a:["Striker","Goalkeeper","Winger","Attacking midfielder"],correct:1,why:"The goalkeeper protects the goal and is the last line of defence."},
+{q:"What is a clean sheet?",a:["No goals conceded","No shots taken","No fouls committed","No substitutions"],correct:0,why:"A clean sheet means the team did not concede a goal."},
+{q:"How long is a standard football match, excluding added time?",a:["80 minutes","90 minutes","100 minutes","120 minutes"],correct:1,why:"A standard match has two 45-minute halves."}
+];
+let qi=0,score=0,answered=false;
+function loadQuestion(){answered=false;let q=questions[qi];document.getElementById("quizCount").textContent=`Question ${qi+1} of ${questions.length}`;document.getElementById("question").textContent=q.q;document.getElementById("feedback").textContent="";document.getElementById("quizScore").textContent=`Score: ${score}`;document.getElementById("nextQuestion").style.display="none";document.getElementById("answers").innerHTML=q.a.map((x,i)=>`<button data-answer="${i}">${x}</button>`).join("");document.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>answer(Number(b.dataset.answer))))}
+function answer(i){if(answered)return;answered=true;let q=questions[qi];if(i===q.correct){score++;document.getElementById("feedback").textContent="Correct! "+q.why}else{document.getElementById("feedback").textContent="Not quite. "+q.why}document.getElementById("quizScore").textContent=`Score: ${score}`;document.getElementById("nextQuestion").style.display="inline-flex";document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=true)}
+document.getElementById("nextQuestion").addEventListener("click",()=>{qi++;if(qi>=questions.length){document.getElementById("question").textContent=`Quiz complete! You scored ${score} out of ${questions.length}.`;document.getElementById("answers").innerHTML="";document.getElementById("feedback").textContent="Play again to improve your score.";document.getElementById("nextQuestion").textContent="Play again";document.getElementById("nextQuestion").onclick=()=>{qi=0;score=0;document.getElementById("nextQuestion").textContent="Next question →";loadQuestion()};}else loadQuestion()});
+loadQuestion();document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body></html>
