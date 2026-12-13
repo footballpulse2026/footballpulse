@@ -106,4 +106,65 @@ function answer(i){if(answered)return;answered=true;let q=questions[qi];if(i===q
 document.getElementById("nextQuestion").addEventListener("click",()=>{qi++;if(qi>=questions.length){document.getElementById("question").textContent=`Quiz complete! You scored ${score} out of ${questions.length}.`;document.getElementById("answers").innerHTML="";document.getElementById("feedback").textContent="Play again to improve your score.";document.getElementById("nextQuestion").textContent="Play again";document.getElementById("nextQuestion").onclick=()=>{qi=0;score=0;document.getElementById("nextQuestion").textContent="Next question →";loadQuestion()};}else loadQuestion()});
 loadQuestion();document.getElementById("year").textContent=new Date().getFullYear();
 </script>
-</body></html>
+  
+<script>
+async function loadLiveFootball() {
+  const notice = document.querySelector(".notice");
+  notice.textContent = "Loading football fixtures...";
+
+  const today = new Date();
+  const date = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+  ].join("-");
+
+  try {
+    const response = await fetch(
+      "https://footballpulse-api.aronbahrom.workers.dev/fixtures?date=" + date
+    );
+
+    if (!response.ok) throw new Error("API error");
+
+    const data = await response.json();
+
+    if (!data.response || data.response.length === 0) {
+      notice.textContent = "No fixtures found for today.";
+      return;
+    }
+
+    const liveMatches = data.response.map(item => ({
+      league: item.league.name.includes("Premier League")
+        ? "Premier League"
+        : item.league.name.includes("La Liga")
+        ? "La Liga"
+        : item.league.name.includes("Champions League")
+        ? "Champions League"
+        : item.league.name,
+      home: item.teams.home.name,
+      away: item.teams.away.name,
+      score: item.goals.home === null || item.goals.away === null
+        ? "— : —"
+        : item.goals.home + " : " + item.goals.away,
+      date: item.fixture.status.short
+    }));
+
+    sampleMatches.splice(0, sampleMatches.length, ...liveMatches);
+
+    renderMatches();
+
+    document.getElementById("homeMatches").innerHTML =
+      sampleMatches.slice(0, 3).map(matchHTML).join("");
+
+    notice.textContent = "Football fixtures updated successfully.";
+
+  } catch (error) {
+    notice.textContent = "Could not load football fixtures. Please try again.";
+  }
+}
+
+loadLiveFootball();
+</script>
+
+</body>
+</html>
